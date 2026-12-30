@@ -1,0 +1,25 @@
+[project]
+name = "fraud-detection-system"
+version = "0.1.0"
+description = "End-to-end tabular fraud detection pipeline with leakage-safe feature engineering and cost-aware thresholding."
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "scikit-learn>=1.5.0",
+    "lightgbm>=4.5.0",
+    "xgboost>=2.1.0",
+    "pydantic>=2.8.0",
+    "pyyaml>=6.0.1",
+    "joblib>=1.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "jupyter>=1.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"

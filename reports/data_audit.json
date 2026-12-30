@@ -1,0 +1,30 @@
+{
+  "rows_start": 20060,
+  "duplicates_removed": 60,
+  "category_labels_before": 32,
+  "category_labels_after": 8,
+  "impossible_removed": 14,
+  "impossible_amount_usd": 8,
+  "impossible_account_age_days": 6,
+  "rows_kept": 19986,
+  "missing_before_fill": {
+    "account_age_days": 614,
+    "distance_from_home_km": 765,
+    "ip_risk_score": 609
+  },
+  "imputation_medians": {
+    "account_age_days": 538.0,
+    "distance_from_home_km": 21.1,
+    "ip_risk_score": 22.0
+  },
+  "missing_after_fill": 0,
+  "fraud_count": 331,
+  "fraud_rate": 0.016561593115180625,
+  "always_genuine_accuracy": 0.9834384068848194,
+  "fraud_rate_mismatch_1": 0.05421686746987952,
+  "fraud_rate_mismatch_0": 0.014586624539231175,
+  "top_fraud_category": "Luxury",
+  "top_fraud_category_rate": 0.11867219917012448,
+  "distance_outliers_gt_20015km": 1,
+  "impute_before_split": true
+}

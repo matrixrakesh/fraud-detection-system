@@ -1,0 +1,40 @@
+# Python & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets & logs
+.env
+.env.*
+*.log
+
+# Editor & OS junk
+__MACOSX/
+._*
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Raw/processed data & trained artifacts
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+*.joblib
+*.pkl
+reports/*.png
+reports/*.joblib
+reports/*.pkl

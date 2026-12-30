@@ -1,0 +1,318 @@
+{
+  "model_version": "rf_tuned_v1",
+  "run_id": "run_20261227_165038",
+  "mode": "pinned",
+  "calibrated": false,
+  "review_threshold": 0.28,
+  "block_threshold": 0.6,
+  "ranking_metrics": {
+    "pr_auc": 0.496,
+    "roc_auc": 0.901,
+    "recall_at_fpr": {
+      "1pct": 0.482,
+      "5pct": 0.627
+    },
+    "precision_at_k": {
+      "50": {
+        "precision": 0.7,
+        "frauds_caught": 35,
+        "alert_volume_pct": 1.0
+      },
+      "100": {
+        "precision": 0.41,
+        "frauds_caught": 41,
+        "alert_volume_pct": 2.0
+      },
+      "250": {
+        "precision": 0.204,
+        "frauds_caught": 51,
+        "alert_volume_pct": 5.0
+      },
+      "500": {
+        "precision": 0.118,
+        "frauds_caught": 59,
+        "alert_volume_pct": 10.01
+      }
+    }
+  },
+  "metrics_at_0_5": {
+    "Accuracy": 0.9632,
+    "Precision": 0.244,
+    "Recall": 0.578,
+    "PR_AUC": 0.496,
+    "ROC_AUC": 0.901
+  },
+  "cost_at_review_threshold": {
+    "threshold": 0.28,
+    "tn": 4419,
+    "fp": 495,
+    "fn": 22,
+    "tp": 61,
+    "total_cost": 6875.0,
+    "precision": 0.11,
+    "recall": 0.735
+  },
+  "tier_economics": {
+    "tiers": {
+      "AUTO_APPROVE": {
+        "transactions": 4441,
+        "frauds": 22,
+        "genuine": 4419
+      },
+      "MANUAL_REVIEW": {
+        "transactions": 450,
+        "frauds": 18,
+        "genuine": 432
+      },
+      "AUTO_BLOCK": {
+        "transactions": 106,
+        "frauds": 43,
+        "genuine": 63
+      }
+    },
+    "assumptions": {
+      "review_cost_per_manual_review_usd": 5.0,
+      "flat_fn_cost_usd": 200.0,
+      "false_block_loss_per_genuine_block_usd": 25.0
+    },
+    "saved_fraud_usd_actual_amount": 28050.01,
+    "saved_fraud_usd_flat": 12200.0,
+    "review_cost_usd": 2250.0,
+    "false_block_loss_usd": 1575.0,
+    "net_savings_usd_actual_amount": 24225.01,
+    "net_savings_usd_flat": 8375.0
+  },
+  "test_cost_curve_min": {
+    "threshold": 0.22,
+    "total_cost": 6710.0
+  },
+  "top_10_features": [
+    {
+      "feature": "amount_ratio",
+      "importance": 0.2605
+    },
+    {
+      "feature": "amount_usd",
+      "importance": 0.1623
+    },
+    {
+      "feature": "hour",
+      "importance": 0.0914
+    },
+    {
+      "feature": "distance_from_home_km",
+      "importance": 0.0601
+    },
+    {
+      "feature": "merchant_category_Luxury",
+      "importance": 0.0583
+    },
+    {
+      "feature": "ip_risk_score",
+      "importance": 0.0534
+    },
+    {
+      "feature": "avg_amount_30d",
+      "importance": 0.0417
+    },
+    {
+      "feature": "account_age_days",
+      "importance": 0.0384
+    },
+    {
+      "feature": "is_new_device",
+      "importance": 0.0382
+    },
+    {
+      "feature": "merchant_category_Electronics",
+      "importance": 0.0253
+    }
+  ],
+  "slices": {
+    "merchant_category": [
+      {
+        "slice": "Digital Goods",
+        "count": 370,
+        "fraud_count": 5,
+        "fraud_rate": 0.0135,
+        "pr_auc": 0.151,
+        "recall": 0.4,
+        "fp": 11,
+        "fn": 3,
+        "total_cost": 655.0
+      },
+      {
+        "slice": "Electronics",
+        "count": 644,
+        "fraud_count": 24,
+        "fraud_rate": 0.0373,
+        "pr_auc": 0.403,
+        "recall": 0.75,
+        "fp": 192,
+        "fn": 6,
+        "total_cost": 2160.0
+      },
+      {
+        "slice": "Gaming",
+        "count": 406,
+        "fraud_count": 3,
+        "fraud_rate": 0.0074,
+        "pr_auc": 0.109,
+        "recall": 0.333,
+        "fp": 11,
+        "fn": 2,
+        "total_cost": 455.0
+      },
+      {
+        "slice": "Groceries",
+        "count": 1068,
+        "fraud_count": 2,
+        "fraud_rate": 0.0019,
+        "pr_auc": 0.003,
+        "recall": 0.0,
+        "fp": 6,
+        "fn": 2,
+        "total_cost": 430.0
+      },
+      {
+        "slice": "Luxury",
+        "count": 318,
+        "fraud_count": 38,
+        "fraud_rate": 0.1195,
+        "pr_auc": 0.74,
+        "recall": 0.947,
+        "fp": 197,
+        "fn": 2,
+        "total_cost": 1385.0
+      },
+      {
+        "slice": "Restaurants",
+        "count": 902,
+        "fraud_count": 2,
+        "fraud_rate": 0.0022,
+        "pr_auc": 0.058,
+        "recall": 0.0,
+        "fp": 1,
+        "fn": 2,
+        "total_cost": 405.0
+      },
+      {
+        "slice": "Travel",
+        "count": 611,
+        "fraud_count": 7,
+        "fraud_rate": 0.0115,
+        "pr_auc": 0.087,
+        "recall": 0.571,
+        "fp": 74,
+        "fn": 3,
+        "total_cost": 970.0
+      },
+      {
+        "slice": "Utilities",
+        "count": 678,
+        "fraud_count": 2,
+        "fraud_rate": 0.0029,
+        "pr_auc": 0.104,
+        "recall": 0.0,
+        "fp": 3,
+        "fn": 2,
+        "total_cost": 415.0
+      }
+    ],
+    "amount_bucket": [
+      {
+        "slice": "$100-$500",
+        "count": 1144,
+        "fraud_count": 51,
+        "fraud_rate": 0.0446,
+        "pr_auc": 0.541,
+        "recall": 0.804,
+        "fp": 294,
+        "fn": 10,
+        "total_cost": 3470.0
+      },
+      {
+        "slice": "$25-$100",
+        "count": 1734,
+        "fraud_count": 8,
+        "fraud_rate": 0.0046,
+        "pr_auc": 0.123,
+        "recall": 0.375,
+        "fp": 26,
+        "fn": 5,
+        "total_cost": 1130.0
+      },
+      {
+        "slice": "<$25",
+        "count": 1918,
+        "fraud_count": 6,
+        "fraud_rate": 0.0031,
+        "pr_auc": 0.023,
+        "recall": 0.167,
+        "fp": 16,
+        "fn": 5,
+        "total_cost": 1080.0
+      },
+      {
+        "slice": ">$500",
+        "count": 201,
+        "fraud_count": 18,
+        "fraud_rate": 0.0896,
+        "pr_auc": 0.697,
+        "recall": 0.889,
+        "fp": 159,
+        "fn": 2,
+        "total_cost": 1195.0
+      }
+    ],
+    "is_new_device": [
+      {
+        "slice": "0",
+        "count": 4612,
+        "fraud_count": 69,
+        "fraud_rate": 0.015,
+        "pr_auc": 0.511,
+        "recall": 0.725,
+        "fp": 438,
+        "fn": 19,
+        "total_cost": 5990.0
+      },
+      {
+        "slice": "1",
+        "count": 385,
+        "fraud_count": 14,
+        "fraud_rate": 0.0364,
+        "pr_auc": 0.545,
+        "recall": 0.786,
+        "fp": 57,
+        "fn": 3,
+        "total_cost": 885.0
+      }
+    ],
+    "country_mismatch": [
+      {
+        "slice": "0",
+        "count": 4749,
+        "fraud_count": 73,
+        "fraud_rate": 0.0154,
+        "pr_auc": 0.496,
+        "recall": 0.712,
+        "fp": 431,
+        "fn": 21,
+        "total_cost": 6355.0
+      },
+      {
+        "slice": "1",
+        "count": 248,
+        "fraud_count": 10,
+        "fraud_rate": 0.0403,
+        "pr_auc": 0.421,
+        "recall": 0.9,
+        "fp": 64,
+        "fn": 1,
+        "total_cost": 520.0
+      }
+    ]
+  },
+  "exported_plots": []
+}

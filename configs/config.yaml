@@ -1,0 +1,132 @@
+project:
+  name: fraud-detection-system
+  seed: 42
+  mode: pinned  # "pinned" reproduces PDF reference numbers exactly; "strict" imputes inside CV pipeline
+
+paths:
+  raw_data: data/raw/transactions_project.csv
+  processed_dir: data/processed
+  cleaned_data: data/processed/transactions_cleaned.csv
+  audit_report: reports/data_audit.json
+  models_dir: models
+  reports_dir: reports
+
+schema:
+  target_col: fraud
+  timestamp_col: null  # No datetime/UTC column exists (only cyclic hour 0..23 and day_of_week 0..6)
+  id_cols:
+    - txn_id
+  entity_keys: []  # No user_id/card_id/merchant_id columns exist in transactions_project.csv
+  cat_cols:
+    - merchant_category
+    - payment_method
+    - device_type
+  impute_cols:
+    - account_age_days
+    - distance_from_home_km
+    - ip_risk_score
+  num_cols:
+    - hour
+    - day_of_week
+    - amount_usd
+    - is_new_device
+    - account_age_days
+    - txns_last_24h
+    - avg_amount_30d
+    - failed_logins_24h
+    - distance_from_home_km
+    - is_international
+    - country_mismatch
+    - ip_risk_score
+    - is_first_time_merchant
+    - amount_ratio
+  allowed_categories:
+    merchant_category:
+      - Digital Goods
+      - Electronics
+      - Gaming
+      - Groceries
+      - Luxury
+      - Restaurants
+      - Travel
+      - Utilities
+    payment_method:
+      - Bank Transfer
+      - Card
+      - Wallet Balance
+    device_type:
+      - Desktop
+      - Mobile
+      - Tablet
+
+cleaning:
+  deduplicate_keep: first
+  drop_non_positive_amount: true
+  drop_negative_account_age: true
+  impute_strategy: median
+  impute_before_split: true  # pinned PDF order; set false for strict in-pipeline imputation
+  warn_distance_km_gt: 20015.0
+  exclude_patterns:
+    - __MACOSX
+    - ._*
+
+features:
+  engineered:
+    amount_ratio: amount_usd / avg_amount_30d
+
+split:
+  strategy: stratified  # Temporal split cutoffs N/A (timestamp_col is null; PDF pins 75/25 stratified split)
+  test_size: 0.25
+  random_state: 42
+  cv_n_splits: 5
+  cv_shuffle: true
+  cv_scoring: average_precision
+
+models:
+  n_jobs: 2
+  logistic_regression:
+    max_iter: 1000
+    random_state: 42
+  random_forest:
+    n_estimators: 200
+    max_depth: 8
+    min_samples_leaf: 5
+    class_weight: balanced_subsample
+    random_state: 42
+    n_jobs: 2
+  gradient_boosting:
+    random_state: 42
+  isolation_forest:
+    n_estimators: 200
+    random_state: 42
+  rf_grid_search:
+    max_depth:
+      - 6
+      - 10
+      - 14
+    min_samples_leaf:
+      - 10
+      - 20
+      - 40
+
+costs:
+  fn_cost_usd: 200.0
+  fp_cost_usd: 5.0
+
+thresholds:
+  grid_start: 0.02
+  grid_stop: 0.96
+  grid_step: 0.02
+  auto_block_risk: 0.60
+  default_review_risk: 0.28  # overwritten by Task 4 OOF cost-optimal threshold
+
+calibration:
+  enabled: false  # true = CalibratedClassifierCV inside train folds only (off in pinned mode)
+  method: sigmoid  # "sigmoid" | "isotonic"
+
+artifacts:
+  tuned_model_file: tuned_rf.joblib
+  isolation_forest_file: isolation_forest.joblib
+  metadata_file: metadata.json
+  training_results_file: training_results.json
+  experiment_log: EXPERIMENT_LOG.md
